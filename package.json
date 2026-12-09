@@ -1,0 +1,25 @@
+{
+  "name": "sainik-sambal",
+  "version": "1.0.0",
+  "description": "SAINIK SAMBAL — Privacy-First AI Shield, Verified Welfare Copilot, Scam Detector & Readiness Vault for Military Families (PromptWars x HackAegis)",
+  "type": "module",
+  "main": "src/index.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs && node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "military-families",
+    "opsec",
+    "ai-copilot",
+    "scam-detection",
+    "accessibility",
+    "hackaegis",
+    "promptwars"
+  ],
+  "license": "MIT"
+}

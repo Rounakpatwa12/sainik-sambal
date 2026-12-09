@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SAINIK SAMBAL: Privacy-first AI-powered welfare copilot, scheme discovery, document guide, and anti-scam shield for military families." />
+  <title>SAINIK SAMBAL — AI Welfare Support &amp; Shield for Military Families</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner container">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">🛡️</div>
+        <div>
+          <h1 class="brand-title">SAINIK SAMBAL <span class="brand-tag">सैनिक संबल</span></h1>
+          <p class="brand-subtitle" data-i18n="subtitle">
+            Privacy-First AI Welfare Copilot &amp; Support Hub for Military Families
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Accessibility and Language Controls">
+        <button type="button" id="btn-lang" class="tool-btn" aria-pressed="false" title="Switch English / Hindi">
+          <span aria-hidden="true">🌐</span> <span id="lang-label">हिन्दी</span>
+        </button>
+        <button type="button" id="btn-font" class="tool-btn" aria-pressed="false" title="Increase text size">
+          <span aria-hidden="true">🔤</span> <span data-i18n="textSize">Text Size</span>: <span id="font-label">Normal</span>
+        </button>
+        <button type="button" id="btn-contrast" class="tool-btn" aria-pressed="false" title="Toggle high contrast mode">
+          <span aria-hidden="true">◐</span> <span data-i18n="highContrast">High Contrast</span>
+        </button>
+        <button type="button" id="btn-gemini-modal" class="tool-btn tool-btn-accent" aria-haspopup="dialog">
+          <span aria-hidden="true">✨</span> <span data-i18n="geminiConfig">Gemini Key</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="trust-banner" role="status" aria-live="polite">
+      <div class="container trust-banner-inner">
+        <span class="trust-pill">
+          <span class="dot-green" aria-hidden="true"></span>
+          <span data-i18n="opsecBadge">OPSEC Guard Active: Strictly Civilian Welfare — No Deployment or Classified Data Collected</span>
+        </span>
+        <span class="trust-pill" id="engine-status-pill">RAG Engine: Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout" tabindex="-1">
+    <nav class="tab-nav" role="tablist" aria-label="Sainik Sambal Modules">
+      <button type="button" class="tab-btn active" role="tab" id="tab-copilot" aria-selected="true" aria-controls="panel-copilot">
+        <span aria-hidden="true">🤖</span> <span data-i18n="tabCopilot">AI Welfare Copilot</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-schemes" aria-selected="false" aria-controls="panel-schemes" tabindex="-1">
+        <span aria-hidden="true">📚</span> <span data-i18n="tabSchemes">Schemes &amp; Portals</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-docs" aria-selected="false" aria-controls="panel-docs" tabindex="-1">
+        <span aria-hidden="true">📋</span> <span data-i18n="tabDocs">Documents &amp; Drafts</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-kavach" aria-selected="false" aria-controls="panel-kavach" tabindex="-1">
+        <span aria-hidden="true">🛡️</span> <span data-i18n="tabKavach">Sainik Kavach (Scam Shield)</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: AI WELFARE COPILOT -->
+    <section id="panel-copilot" class="tab-panel active" role="tabpanel" aria-labelledby="tab-copilot">
+      <div class="card">
+        <h2 class="section-title" data-i18n="copilotHeading">Ask SAINIK SAMBAL — Verified Welfare &amp; Support Assistant</h2>
+        <p class="section-desc" data-i18n="copilotDesc">
+          Get instant, source-cited guidance on scholarships, ECHS healthcare, SPARSH pensions, marriage/medical grants, legal aid, and emotional support. Personal IDs and unit numbers are automatically redacted.
+        </p>
+
+        <form id="copilot-form" class="query-form" novalidate>
+          <div class="profile-grid">
+            <div class="field-group">
+              <label for="select-branch" data-i18n="labelBranch">Service / Category</label>
+              <select id="select-branch" name="branch">
+                <option value="all">All Services (Army / Navy / Air Force)</option>
+                <option value="army">Indian Army</option>
+                <option value="navy">Indian Navy</option>
+                <option value="airforce">Indian Air Force</option>
+                <option value="paramilitary">CAPF / Paramilitary</option>
+                <option value="veteran">Ex-Servicemen (Veteran)</option>
+                <option value="veer_nari">Veer Nari / Widow Family</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="select-beneficiary" data-i18n="labelRole">Family Member Role</label>
+              <select id="select-beneficiary" name="beneficiary">
+                <option value="all">Any Family Member</option>
+                <option value="spouse">Spouse</option>
+                <option value="ward">Dependent Child / Student</option>
+                <option value="widow">Widow / Veer Nari</option>
+                <option value="veteran">Retired Veteran</option>
+                <option value="parents">Dependent Parents</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quick-prompts" aria-label="Sample Welfare Questions">
+            <span class="quick-label" data-i18n="quickTry">Quick Try:</span>
+            <button type="button" class="chip-btn" data-prompt="My daughter got 82% in 12th and joined B.Tech. How can we apply for PMSS scholarship and what documents are needed?">🎓 PMSS Scholarship</button>
+            <button type="button" class="chip-btn" data-prompt="How do I initiate SPARSH family pension and update Jeevan Pramaan without visiting multiple offices?">💳 SPARSH Family Pension</button>
+            <button type="button" class="chip-btn" data-prompt="What is the process for ECHS emergency hospital admission and smart card renewal?">🏥 ECHS Emergency Care</button>
+            <button type="button" class="chip-btn" data-prompt="I feel very stressed and lonely while my spouse is on a field posting. Where can I get confidential support?">💙 Stress &amp; Tele-MANAS</button>
+            <button type="button" class="chip-btn chip-btn-warn" data-prompt="My husband is in 14 Mountain Division, service no IC-54321K, phone 9876543210 — how to apply for KSB education grant?">🛡️ Test PII Redaction</button>
+          </div>
+
+          <div class="field-group">
+            <label for="copilot-query" data-i18n="labelQuestion">Your Welfare Question (English, हिन्दी, or Hinglish)</label>
+            <textarea
+              id="copilot-query"
+              name="query"
+              rows="3"
+              maxlength="1500"
+              required
+              aria-describedby="query-safety-hint"
+              placeholder="Example: What documents are needed for KSB daughter marriage grant or ECHS card renewal?"
+            ></textarea>
+            <small id="query-safety-hint" class="field-hint" data-i18n="queryHint">
+              Tip: Do not enter deployment locations or classified movement details. Sensitive IDs are automatically shielded.
+            </small>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" id="btn-ask-copilot" class="primary-btn">
+              <span aria-hidden="true">🔍</span> <span data-i18n="btnAsk">Get Verified Guidance</span>
+            </button>
+            <button type="button" id="btn-voice-input" class="secondary-btn">
+              <span aria-hidden="true">🎤</span> <span data-i18n="btnVoice">Speak Question</span>
+            </button>
+            <button type="button" id="btn-read-aloud" class="secondary-btn" disabled>
+              <span aria-hidden="true">🔊</span> <span data-i18n="btnListen">Read Answer Aloud</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="copilot-output" class="output-region" aria-live="polite" aria-atomic="false"></div>
+    </section>
+
+    <!-- PANEL 2: SCHEMES & OFFICIAL PORTALS -->
+    <section id="panel-schemes" class="tab-panel" role="tabpanel" aria-labelledby="tab-schemes" hidden>
+      <div class="card">
+        <h2 class="section-title" data-i18n="schemesHeading">Centralized Welfare Scheme Discovery &amp; Official Portals</h2>
+        <p class="section-desc" data-i18n="schemesDesc">
+          Explore verified central defence welfare schemes and jump straight to official Government of India portals in one place.
+        </p>
+
+        <div class="filter-bar">
+          <div class="field-group">
+            <label for="filter-category" data-i18n="filterCategory">Category</label>
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="education">Educational Support</option>
+              <option value="healthcare">Healthcare (ECHS)</option>
+              <option value="financial">Pension &amp; Grants</option>
+              <option value="wellbeing">Well-being &amp; Counselling</option>
+              <option value="legal">Legal Aid &amp; Protection</option>
+              <option value="documentation">Housing &amp; CSD</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-search" data-i18n="filterSearch">Keyword Filter</label>
+            <input id="filter-search" type="search" maxlength="100" placeholder="Search PMSS, ECHS, SPARSH, marriage, legal..." />
+          </div>
+        </div>
+
+        <div id="schemes-grid" class="schemes-grid" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="subsection-title" data-i18n="portalsHeading">Official Verified Portal Directory</h3>
+        <div id="portals-grid" class="portals-grid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: DOCUMENTS, READINESS VAULT & LETTER DRAFTER -->
+    <section id="panel-docs" class="tab-panel" role="tabpanel" aria-labelledby="tab-docs" hidden>
+      <div class="two-col-grid">
+        <div class="card">
+          <h2 class="section-title" data-i18n="vaultHeading">Family Document Readiness Checklist</h2>
+          <p class="section-desc" data-i18n="vaultDesc">
+            Keep essential civilian welfare documents organized. Saved only in your own browser for privacy.
+          </p>
+          <div class="progress-wrap" aria-live="polite">
+            <div class="progress-label-row">
+              <span data-i18n="readinessScore">Readiness Progress</span>
+              <strong id="readiness-percent">0%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readiness-bar">
+              <div class="progress-fill" id="readiness-fill"></div>
+            </div>
+          </div>
+          <ul id="readiness-list" class="checklist"></ul>
+          <button type="button" id="btn-reset-checklist" class="secondary-btn" data-i18n="resetChecklist">Reset Checklist</button>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" data-i18n="draftHeading">Zila Sainik Board Application Drafter</h2>
+          <p class="section-desc" data-i18n="draftDesc">
+            Generate a clean, OPSEC-safe formal inquiry letter without entering sensitive service IDs online.
+          </p>
+          <form id="draft-form" class="query-form">
+            <div class="field-group">
+              <label for="draft-name" data-i18n="draftName">Applicant Name</label>
+              <input id="draft-name" type="text" maxlength="120" placeholder="e.g., Smt. Kavita Devi" />
+            </div>
+            <div class="field-group">
+              <label for="draft-relation" data-i18n="draftRelation">Relation</label>
+              <input id="draft-relation" type="text" maxlength="80" placeholder="e.g., Spouse / Veer Nari / Dependent" />
+            </div>
+            <div class="field-group">
+              <label for="draft-topic" data-i18n="draftTopic">Scheme / Purpose</label>
+              <input id="draft-topic" type="text" maxlength="200" required placeholder="e.g., PMSS Scholarship Verification / ECHS Card Renewal" />
+            </div>
+            <div class="field-group">
+              <label for="draft-district" data-i18n="draftDistrict">District (Zila Sainik Board)</label>
+              <input id="draft-district" type="text" maxlength="100" placeholder="e.g., Dehradun / Pune / Jaipur" />
+            </div>
+            <button type="submit" class="primary-btn" data-i18n="btnGenerateDraft">Generate Safe Letter Draft</button>
+          </form>
+          <div id="draft-output-wrap" class="draft-output-wrap" hidden>
+            <label for="draft-output" data-i18n="draftPreview">Generated Draft</label>
+            <textarea id="draft-output" rows="10" readonly></textarea>
+            <div class="action-row">
+              <button type="button" id="btn-copy-draft" class="secondary-btn" data-i18n="btnCopy">Copy Draft</button>
+              <span id="copy-status" role="status" aria-live="polite" class="status-inline"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: SAINIK KAVACH (ANTI-SCAM SHIELD) -->
+    <section id="panel-kavach" class="tab-panel" role="tabpanel" aria-labelledby="tab-kavach" hidden>
+      <div class="card">
+        <h2 class="section-title" data-i18n="kavachHeading">Sainik Kavach — AI Scam, Phishing &amp; Impersonation Shield</h2>
+        <p class="section-desc" data-i18n="kavachDesc">
+          Military pensioners and families are often targeted by fake SPARSH KYC, CSD, or ECHS SMS scams. Paste any suspicious message or link below for instant risk analysis.
+        </p>
+
+        <div class="quick-prompts">
+          <span class="quick-label" data-i18n="sampleTests">Test Samples:</span>
+          <button type="button" class="chip-btn chip-btn-warn" data-scam="URGENT: Your SPARSH pension will be blocked within 2 hours. Complete KYC at http://bit.ly/sparsh-kyc-help and share OTP or pay Rs 500 verification fee.">⚠️ Fake SPARSH KYC Scam</button>
+          <button type="button" class="chip-btn" data-scam="Official reminder: Submit your annual Jeevan Pramaan Digital Life Certificate directly via https://sparsh.defencepension.gov.in/ or nearest CSC.">✅ Safe Official Notice</button>
+        </div>
+
+        <form id="scam-form" class="query-form">
+          <div class="field-group">
+            <label for="scam-input" data-i18n="scamLabel">Paste Suspicious SMS, WhatsApp Forward, or Link</label>
+            <textarea id="scam-input" rows="4" maxlength="2000" required placeholder="Paste suspicious text or URL here..."></textarea>
+          </div>
+          <button type="submit" class="primary-btn" data-i18n="btnScanScam">Analyze Scam Risk</button>
+        </form>
+
+        <div id="scam-output" class="output-region" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GEMINI OPTIONAL KEY DIALOG -->
+  <dialog id="gemini-dialog" class="modal-dialog" aria-labelledby="gemini-dialog-title">
+    <form method="dialog" class="dialog-inner" id="gemini-key-form">
+      <h2 id="gemini-dialog-title">Optional Live Gemini API Configuration</h2>
+      <p class="section-desc">
+        SAINIK SAMBAL works 100% out-of-the-box using its deterministic citation-grounded RAG engine. Optionally provide a Gemini API key in-memory for this browser session (never saved to disk).
+      </p>
+      <div class="field-group">
+        <label for="gemini-key-input">Gemini API Key (session memory only)</label>
+        <input id="gemini-key-input" type="password" autocomplete="off" placeholder="AIza..." />
+      </div>
+      <div class="action-row">
+        <button type="button" id="btn-save-gemini" class="primary-btn">Use for Session</button>
+        <button type="button" id="btn-clear-gemini" class="secondary-btn">Clear Key</button>
+        <button type="submit" class="secondary-btn">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p data-i18n="footerNotice">
+        SAINIK SAMBAL • Built for PromptWars x HackAegis • Strictly Civilian Military Family Welfare Guidance. Emergency Helplines: 112 (Emergency) | 14416 (Tele-MANAS) | 1930 (Cyber Crime) | 1800-180-5325 (SPARSH).
+      </p>
+    </div>
+  </footer>
+
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

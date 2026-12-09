@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sainik-sambal
+    runtime: node
+    plan: free
+    buildCommand: npm run verify
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
